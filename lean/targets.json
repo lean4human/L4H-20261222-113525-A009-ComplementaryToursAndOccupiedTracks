@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A009-ComplementaryToursAndOccupiedTracks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5",
+      "source": {
+        "revision": "18ec57c3b956d5527951b10f37301b1258ad2d37",
+        "path": "README.md",
+        "sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 3, paragraph defining tours and occupied tracks",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let the site graph have $t\\ge 2$ sites and $2t$ labelled tracks from the two colored tours, with total weight $2c$ and $t<c$. Assign each track its integer weight, and call a track occupied when its path has an internal vertex. Assume every tour has weight at most $c$ and each unoccupied track has weight at most one. If the edge complement of a tour is also a tour, both have weight $c$. No tour contains every occupied track.",
+          "title": "Complementary tours and occupied tracks",
+          "value": "The Lean target retains both the complementary weight identity and the exclusion of a tour covering all occupied tracks."
+        },
+        "zh": {
+          "statement": "设站点图有 $t\\ge 2$ 个站点及来自两类巡回圈的 $2t$ 条带标记轨道，轨道总权重为 $2c$，且 $t<c$。若轨道有内部顶点，称其被占用。假设每个巡回圈权重至多为 $c$，每条未占用轨道权重至多为一。若一个巡回圈的边补集也是巡回圈，则两者权重均为 $c$。任何巡回圈都不能包含全部被占用轨道。",
+          "title": "互补巡回圈的权重与占用轨道",
+          "value": "Lean 命题保留互补巡回圈的权重等式及占用轨道的排除结论。"
+        }
+      }
+    }
+  }
 }
