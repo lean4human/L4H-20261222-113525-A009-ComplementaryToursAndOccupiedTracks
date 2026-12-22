@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Hence each has weight exactly $c$. Call a track occupied if it has an interior vertex. No tour covers all occupied tracks.",
+      "id": "source-claim",
+      "lean_fragment": "(isTrackTour ends (Finset.univ \\ T) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-18ec57c3b956d5527951b10f37301b1258ad2d37",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target retains both the complementary weight identity and the exclusion of a tour covering all occupied tracks.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "What can complementary tours and occupied tracks contribute to the exchange?",
+      "statement": "Let the site graph have $t\\ge 2$ sites and $2t$ labelled tracks from the two colored tours, with total weight $2c$ and $t<c$. Assign each track its integer weight, and call a track occupied when its path has an internal vertex. Assume every tour has weight at most $c$ and each unoccupied track has weight at most one. If the edge complement of a tour is also a tour, both have weight $c$. No tour contains every occupied track.",
+      "title": "Complementary tours and occupied tracks"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留互补巡回圈的权重等式及占用轨道的排除结论。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "互补巡回圈与占用轨道怎样约束交换？",
+      "statement": "设站点图有 $t\\ge 2$ 个站点及来自两类巡回圈的 $2t$ 条带标记轨道，轨道总权重为 $2c$，且 $t<c$。若轨道有内部顶点，称其被占用。假设每个巡回圈权重至多为 $c$，每条未占用轨道权重至多为一。若一个巡回圈的边补集也是巡回圈，则两者权重均为 $c$。任何巡回圈都不能包含全部被占用轨道。",
+      "title": "互补巡回圈的权重与占用轨道"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A009-ComplementaryToursAndOccupiedTracks",
+  "review_scope": {
+    "boundary_cases": "A two-site tour uses two distinct parallel edges, and its complement may use the other two.",
+    "correspondence": {
+      "conclusion": "Complementary tours attain the bound and each tour omits an occupied track.",
+      "correspondence": "Labelled tracks on every site set with at least two vertices.",
+      "definitions": "The edge complement is taken in the set of distinct tracks. Occupancy is tracked by membership in a fixed finite set.",
+      "hypotheses": "All tours have the stated weight upper bound, the total weight is twice that bound, and single unoccupied tracks are bounded individually.",
+      "reviewer": "site-review-1eSHT0F2ypoJTJ3y0nRAmAmaNkNA-LO173AbG0lRwk4",
+      "scope": "Labelled tracks on every site set with at least two vertices.",
+      "source_statement": "Complementary tours attain the bound and each tour omits an occupied track."
+    },
+    "dependencies": "Partitioning the total weighted sum and counting the labelled complement give the two inequalities.",
+    "domains": "Labelled tracks on every site set with at least two vertices.",
+    "nonvacuity": "With two sites and four parallel tracks of weight two, all tours have weight four and no tour covers all four occupied tracks.",
+    "preparer": "site-publication-18ec57c3b956d5527951b10f37301b1258ad2d37",
+    "reviewer": "site-review-1eSHT0F2ypoJTJ3y0nRAmAmaNkNA-LO173AbG0lRwk4",
+    "source_sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
+    "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, page 3, paragraph defining tours and occupied tracks",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "18ec57c3b956d5527951b10f37301b1258ad2d37",
+    "sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc"
+  },
+  "source_digest": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
+  "sources": {
+    "README.md": {
+      "sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef tourNext {t : ℕ} (i : Fin t) : Fin t :=\n  ⟨(i.val+1) % t, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\n/-- A tour lists every site once cyclically and selects distinct labelled\ntrack edges. A tour on two sites uses a pair of parallel track edges. -/\ndef isTrackTour {t : ℕ} {E : Type} [DecidableEq E] (ends : E → Sym2 (Fin t))\n    (T : Finset E) : Prop :=\n  ∃ (sites : Equiv.Perm (Fin t)) (track : Fin t → E), Function.Injective track ∧\n    T = Finset.univ.image track ∧\n    ∀ i, ends (track i) = s(sites i, sites (tourNext i))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (t : ℕ), 2 ≤ t → ∀ (E : Type) [Fintype E] [DecidableEq E],\n    ∀ (ends : E → Sym2 (Fin t)) (wt : E → ℤ) (occupied : Finset E) (c : ℤ),\n      Fintype.card E = 2 * t → (t : ℤ) < c →\n      (∑ e, wt e) = 2 * c →\n      (∀ e, e ∉ occupied → wt e ≤ 1) →\n      (∀ T, isTrackTour ends T → (∑ e ∈ T, wt e) ≤ c) →\n      ∀ T, isTrackTour ends T →\n        (isTrackTour ends (Finset.univ \\ T) →\n          (∑ e ∈ T, wt e) = c ∧ (∑ e ∈ Finset.univ \\ T, wt e) = c) ∧\n        ¬ occupied ⊆ T\n",
+    "state": "preparing",
+    "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5"
+  },
+  "target_id": "proposition"
+}

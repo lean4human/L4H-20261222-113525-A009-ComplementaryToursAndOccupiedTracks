@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5",
-      "source": {
-        "revision": "18ec57c3b956d5527951b10f37301b1258ad2d37",
-        "path": "README.md",
-        "sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, page 3, paragraph defining tours and occupied tracks",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "Let the site graph have $t\\ge 2$ sites and $2t$ labelled tracks from the two colored tours, with total weight $2c$ and $t<c$. Assign each track its integer weight, and call a track occupied when its path has an internal vertex. Assume every tour has weight at most $c$ and each unoccupied track has weight at most one. If the edge complement of a tour is also a tour, both have weight $c$. No tour contains every occupied track.",
@@ -35,7 +23,43 @@
           "title": "互补巡回圈的权重与占用轨道",
           "value": "Lean 命题保留互补巡回圈的权重等式及占用轨道的排除结论。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A two-site tour uses two distinct parallel edges, and its complement may use the other two.",
+        "correspondence": {
+          "conclusion": "Complementary tours attain the bound and each tour omits an occupied track.",
+          "correspondence": "Labelled tracks on every site set with at least two vertices.",
+          "definitions": "The edge complement is taken in the set of distinct tracks. Occupancy is tracked by membership in a fixed finite set.",
+          "hypotheses": "All tours have the stated weight upper bound, the total weight is twice that bound, and single unoccupied tracks are bounded individually.",
+          "reviewer": "site-review-1eSHT0F2ypoJTJ3y0nRAmAmaNkNA-LO173AbG0lRwk4",
+          "scope": "Labelled tracks on every site set with at least two vertices.",
+          "source_statement": "Complementary tours attain the bound and each tour omits an occupied track."
+        },
+        "dependencies": "Partitioning the total weighted sum and counting the labelled complement give the two inequalities.",
+        "domains": "Labelled tracks on every site set with at least two vertices.",
+        "evidence": {
+          "audit_sha256": "73676ccd17b24aac6641e749691fb2b45c928a7d94c13475bdd0ce028ba96b2d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb1d9217b5a30bd62c70715a9eeb02d862bf8523fc60a9e8c409dc3f6aa8de91"
+        },
+        "nonvacuity": "With two sites and four parallel tracks of weight two, all tours have weight four and no tour covers all four occupied tracks.",
+        "preparer": "site-publication-18ec57c3b956d5527951b10f37301b1258ad2d37",
+        "reviewer": "site-review-1eSHT0F2ypoJTJ3y0nRAmAmaNkNA-LO173AbG0lRwk4",
+        "source_sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
+        "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 3, paragraph defining tours and occupied tracks",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "18ec57c3b956d5527951b10f37301b1258ad2d37",
+        "sha256": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc"
+      },
+      "state": "ready",
+      "target_digest": "995ced4e22cd46474fd61c80de8d552be202484f83cdf9a7ae7900686d3c3ca5"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two sites distinct parallel labels are essential and enforced by injectivity.",
+      "clause": "source-claim",
+      "conclusion": "Complementary tours are both tight, and each tour misses at least one occupied label.",
+      "definitions": "A permutation of sites and an injective edge list give a cyclic tour using each site once.",
+      "dependencies": "Any tour has t labels, so the remaining t unoccupied weights could not sum to the required lower bound c.",
+      "hypotheses": "The two t labels per pair of tours total twice the cap. Each unoccupied weight is at most one and every tour obeys the cap.",
+      "nonvacuity": "Four parallel labels of weight two marked occupied with cap four satisfy the premises at two sites.",
+      "quantifiers": "Every site count at least two, labelling, weight function and occupied set is considered.",
+      "scope_and_credit": "The page three counting argument of Zhan needs only the displayed cardinality and weight data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb1d9217b5a30bd62c70715a9eeb02d862bf8523fc60a9e8c409dc3f6aa8de91",
+  "repository": "lean4human/L4H-20261222-113525-A009-ComplementaryToursAndOccupiedTracks",
+  "reviewer_operation": "site-review-1eSHT0F2ypoJTJ3y0nRAmAmaNkNA-LO173AbG0lRwk4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The tour predicate lists the sites once, uses distinct labels and enforces cyclic adjacency. The two complementary weights sum to twice the cap, forcing equality when both sets are tours. An occupied covering tour would leave only t unoccupied tracks, of total weight at most t, less than the cap.",
+  "source_digest": "6d2813893eb40a74465d4ac3fdc9d46dc11b7324169db22c53d8f4ceb4be05dc",
+  "target_id": "proposition"
+}
